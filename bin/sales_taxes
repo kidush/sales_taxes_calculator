@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/receipt'
+
+# Entry point - read input and print receipt
+# Example usage: ruby bin/sales_taxes < input.txt
+#            or: cat input.txt | ruby bin/sales_taxes
+
+items = []
+while line = ARGF.gets
+  parsed_line = 
+    /^(?<quantity>\d+) (?<description>.+) at (?<unit_price>\d+\.\d+)$/.match(line.chomp)
+    .deconstruct_keys(%i(quantity description unit_price))
+
+  items << Item.new(**parsed_line)
+end
+
+receipt = Receipt.new(items)
+puts receipt
+
+
